@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Sebuah buket bunga di langit malam, dibuat khusus buat kamu."
+    />
+    <meta name="theme-color" content="#0b0820" />
+    <title>Buket Bunga untuk Kamu 🌷</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Latar langit: bintang (dibuat oleh JS), bulan, dan meteor -->
+    <div class="langit" aria-hidden="true">
+      <div class="bintang" id="bintang-lapangan"></div>
+      <div class="bulan"></div>
+      <span class="meteor"></span>
+    </div>
+
+    <!-- Panggung utama: buket bunga -->
+    <main class="panggung" aria-hidden="true">
+      <div class="taman" id="taman">
+        <div class="cahaya-horison"></div>
+        <div class="bayang-buket"></div>
+
+        <div class="buket" id="buket">
+          <!-- Daun pengisi di belakang bunga -->
+          <span class="daun-hias" style="--rot: -36deg; --s: 0.78; --warna: #2fae74;"></span>
+          <span class="daun-hias" style="--rot: -18deg; --s: 0.86; --warna: #3ddc84;"></span>
+          <span class="daun-hias" style="--rot: 0deg; --s: 0.8; --warna: #2aa466;"></span>
+          <span class="daun-hias" style="--rot: 18deg; --s: 0.84; --warna: #3ddc84;"></span>
+          <span class="daun-hias" style="--rot: 36deg; --s: 0.76; --warna: #2fae74;"></span>
+
+          <!-- 1. Tulip pink (tengah belakang) -->
+          <div
+            class="bunga bunga-tulip"
+            style="
+              --rot: 0deg;
+              --ukuran: 0.98;
+              --tunda: 0.15s;
+              --goyang: 5.6s;
+              --z: 2;
+              --petal: #ff6fa5;
+              --petal-2: #ffb3d1;
+            "
+          >
+            <div class="goyang">
+              <div class="batang"></div>
+              <div class="daun daun-kiri"></div>
+              <div class="daun daun-kanan"></div>
+              <div class="kepala">
+                <div class="kelopak kelopak-kiri"></div>
+                <div class="kelopak kelopak-kanan"></div>
+                <div class="kelopak kelopak-tengah"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Bunga lima kelopak peach (kiri tengah) -->
+          <div
+            class="bunga bunga-lima"
+            style="
+              --rot: -18deg;
+              --ukuran: 0.88;
+              --tunda: 0.45s;
+              --goyang: 6.1s;
+              --z: 4;
+              --petal: #ffb27a;
+              --petal-2: #ffd9bd;
+            "
+          >
+            <div class="goyang">
+              <div class="batang"></div>
+              <div class="daun daun-kiri"></div>
+              <div class="daun daun-kanan"></div>
+              <div class="kepala">
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="pusat"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Mawar ungu (kanan tengah) -->
+          <div
+            class="bunga bunga-mawar"
+            style="
+              --rot: 18deg;
+              --ukuran: 0.92;
+              --tunda: 0.6s;
+              --goyang: 5.8s;
+              --z: 4;
+              --petal: #a77bff;
+              --petal-2: #d6c2ff;
+            "
+          >
+            <div class="goyang">
+              <div class="batang"></div>
+              <div class="daun daun-kiri"></div>
+              <div class="daun daun-kanan"></div>
+              <div class="kepala">
+                <div class="lapis lapis-1"></div>
+                <div class="lapis lapis-2"></div>
+                <div class="lapis lapis-3"></div>
+                <div class="lapis lapis-4"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Bunga lima kelopak putih-pink (kiri belakang) -->
+          <div
+            class="bunga bunga-lima"
+            style="
+              --rot: -27deg;
+              --ukuran: 0.8;
+              --tunda: 0.9s;
+              --goyang: 6.4s;
+              --z: 1;
+              --petal: #f6b7cd;
+              --petal-2: #fff0f6;
+            "
+          >
+            <div class="goyang">
+              <div class="batang"></div>
+              <div class="daun daun-kiri"></div>
+              <div class="daun daun-kanan"></div>
+              <div class="kepala">
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="pusat"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Tulip pink terang (kanan belakang) -->
+          <div
+            class="bunga bunga-tulip"
+            style="
+              --rot: 27deg;
+              --ukuran: 0.82;
+              --tunda: 1.05s;
+              --goyang: 5.9s;
+              --z: 1;
+              --petal: #ff8ab5;
+              --petal-2: #ffd0e2;
+            "
+          >
+            <div class="goyang">
+              <div class="batang"></div>
+              <div class="daun daun-kiri"></div>
+              <div class="daun daun-kanan"></div>
+              <div class="kepala">
+                <div class="kelopak kelopak-kiri"></div>
+                <div class="kelopak kelopak-kanan"></div>
+                <div class="kelopak kelopak-tengah"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Tulip peach (kiri luar) -->
+          <div
+            class="bunga bunga-tulip"
+            style="
+              --rot: -38deg;
+              --ukuran: 0.68;
+              --tunda: 1.2s;
+              --goyang: 6.6s;
+              --z: 3;
+              --petal: #ff9e7a;
+              --petal-2: #ffd6c4;
+            "
+          >
+            <div class="goyang">
+              <div class="batang"></div>
+              <div class="daun daun-kiri"></div>
+              <div class="daun daun-kanan"></div>
+              <div class="kepala">
+                <div class="kelopak kelopak-kiri"></div>
+                <div class="kelopak kelopak-kanan"></div>
+                <div class="kelopak kelopak-tengah"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Bunga lima kelopak lavender (kanan luar) -->
+          <div
+            class="bunga bunga-lima"
+            style="
+              --rot: 38deg;
+              --ukuran: 0.72;
+              --tunda: 1.35s;
+              --goyang: 6s;
+              --z: 3;
+              --petal: #b48cff;
+              --petal-2: #ddc9ff;
+            "
+          >
+            <div class="goyang">
+              <div class="batang"></div>
+              <div class="daun daun-kiri"></div>
+              <div class="daun daun-kanan"></div>
+              <div class="kepala">
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="pusat"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Mawar pink (depan kiri) -->
+          <div
+            class="bunga bunga-mawar"
+            style="
+              --rot: -8deg;
+              --ukuran: 0.6;
+              --tunda: 1.5s;
+              --goyang: 5.2s;
+              --z: 6;
+              --petal: #ff5f9e;
+              --petal-2: #ffb8d4;
+            "
+          >
+            <div class="goyang">
+              <div class="batang"></div>
+              <div class="daun daun-kiri"></div>
+              <div class="daun daun-kanan"></div>
+              <div class="kepala">
+                <div class="lapis lapis-1"></div>
+                <div class="lapis lapis-2"></div>
+                <div class="lapis lapis-3"></div>
+                <div class="lapis lapis-4"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Bunga lima kelopak golden (depan kanan) -->
+          <div
+            class="bunga bunga-lima"
+            style="
+              --rot: 8deg;
+              --ukuran: 0.63;
+              --tunda: 1.65s;
+              --goyang: 5.4s;
+              --z: 6;
+              --petal: #ffc27a;
+              --petal-2: #ffe6c2;
+            "
+          >
+            <div class="goyang">
+              <div class="batang"></div>
+              <div class="daun daun-kiri"></div>
+              <div class="daun daun-kanan"></div>
+              <div class="kepala">
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="kelopak"></div>
+                <div class="pusat"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bungkus kertas dan pita -->
+          <div class="bungkus-belakang" aria-hidden="true"></div>
+          <div class="bungkus" aria-hidden="true"></div>
+          <span class="pita-ekor pita-ekor-kiri" aria-hidden="true"></span>
+          <span class="pita-ekor pita-ekor-kanan" aria-hidden="true"></span>
+          <div class="pita" aria-hidden="true"><span class="pita-simpul"></span></div>
+        </div>
+
+        <!-- Kunang-kunang -->
+        <div class="kunang">
+          <span
+            style="
+              --x: 6%;
+              --y: 36%;
+              --jeda: 0s;
+              --durasi: 7s;
+              --geser: 2.5rem;
+              --naik: -5rem;
+            "
+          ></span>
+          <span
+            style="
+              --x: 20%;
+              --y: 58%;
+              --jeda: 1.4s;
+              --durasi: 8.5s;
+              --geser: -2rem;
+              --naik: -6rem;
+            "
+          ></span>
+          <span
+            style="
+              --x: 34%;
+              --y: 44%;
+              --jeda: 2.6s;
+              --durasi: 6.5s;
+              --geser: 3rem;
+              --naik: -4.5rem;
+            "
+          ></span>
+          <span
+            style="
+              --x: 47%;
+              --y: 62%;
+              --jeda: 0.7s;
+              --durasi: 9s;
+              --geser: -2.8rem;
+              --naik: -7rem;
+            "
+          ></span>
+          <span
+            style="
+              --x: 60%;
+              --y: 40%;
+              --jeda: 3.1s;
+              --durasi: 7.5s;
+              --geser: 2.2rem;
+              --naik: -5.5rem;
+            "
+          ></span>
+          <span
+            style="
+              --x: 74%;
+              --y: 60%;
+              --jeda: 1.8s;
+              --durasi: 8s;
+              --geser: -3rem;
+              --naik: -6rem;
+            "
+          ></span>
+          <span
+            style="
+              --x: 88%;
+              --y: 46%;
+              --jeda: 2.2s;
+              --durasi: 6.8s;
+              --geser: 2.6rem;
+              --naik: -4rem;
+            "
+          ></span>
+          <span
+            style="
+              --x: 95%;
+              --y: 70%;
+              --jeda: 0.3s;
+              --durasi: 9.5s;
+              --geser: -2.4rem;
+              --naik: -6.5rem;
+            "
+          ></span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Pesan utama -->
+    <section class="pesan" id="pesan" aria-labelledby="judul">
+      <div class="pesan-dalam">
+        <p class="sapaan" id="sapaan"></p>
+        <h1 class="judul" id="judul"></h1>
+        <div class="pembatas" aria-hidden="true"><span>✿</span></div>
+        <p class="isi-pesan" id="isi-pesan" aria-hidden="true"></p>
+        <p class="penutup" id="penutup" hidden></p>
+        <p class="dari" id="dari"></p>
+      </div>
+      <!-- Teks lengkap untuk screen reader -->
+      <p class="sr-only" id="teks-lengkap" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Tombol musik (muncul hanya kalau CONFIG.musik diisi) -->
+    <button
+      type="button"
+      class="tombol-audio"
+      id="tombol-audio"
+      aria-label="Musik latar"
+      aria-pressed="false"
+      hidden
+    >
+      <span class="audio-ikon" aria-hidden="true">♪</span>
+      <span class="audio-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="audio-teks" aria-hidden="true">Musik</span>
+    </button>
+    <audio id="audio" loop preload="none"></audio>
+
+    <!-- Layar pembuka -->
+    <div class="intro" id="intro">
+      <div class="intro-dalam">
+        <span class="intro-ikon" aria-hidden="true">💌</span>
+        <h2 class="intro-judul" id="intro-judul">Ada surat kecil buat kamu</h2>
+        <p class="intro-sub" id="intro-sub">
+          Buka pelan-pelan ya, ada buket bunga yang mekar khusus buat kamu.
+        </p>
+        <button
+          type="button"
+          class="tombol-buka"
+          id="tombol-buka"
+          aria-label="Ketuk untuk membuka surat dan buket bunga"
+        >
+          Ketuk disini yakkk💌
+        </button>
+      </div>
+    </div>
+
+    <noscript>
+      <p class="noscript">
+        Aktifkan JavaScript dulu ya supaya buket bunganya bisa mekar 🌷
+      </p>
+    </noscript>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
